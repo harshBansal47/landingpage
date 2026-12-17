@@ -1,22 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) return <div className="size-9" aria-hidden />;
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="rounded-md border border-border bg-card px-3 py-1.5 text-sm text-card-foreground hover:bg-accent"
+      aria-label="Toggle light and dark theme"
+      className="rounded-md border border-border bg-card px-3 py-1.5 text-sm text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      {resolvedTheme === "dark" ? "Light" : "Dark"}
+      {/* Label is switched with CSS (the `dark` class is set before first
+          paint by next-themes), so no mounted-state or effect is needed. */}
+      <span className="dark:hidden">Dark</span>
+      <span className="hidden dark:inline">Light</span>
     </button>
   );
 }
