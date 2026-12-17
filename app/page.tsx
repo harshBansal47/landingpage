@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -24,29 +25,59 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <p className="font-mono text-sm text-primary">Software Engineer</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-            Building scalable web applications and services.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-            Placeholder hero copy. Short, specific statement about what you do
-            and who you do it for.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#contact"
-              className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              Get in touch
-            </a>
-            <a
-              href="#work"
-              className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              View work
-            </a>
+        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:py-32">
+          <div>
+            <p className="font-mono text-sm text-primary">Harsh Bansal | Lead full stack Software developer</p>
+            <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
+              Full stack commercial apps or saas built and ship
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+              I can develop and ship complete web applications or backend support scripts that support existing application frameworks as well as new projects built on themes and designs with full customizations beyond AI, enabling additional functionality and features to meet your specific needs. I can also provide support for existing applications, ensuring they run smoothly and efficiently. We work for both (large scale and small scale) businesses and individuals, providing tailored solutions to meet their unique requirements.
+            </p>
+
+            <div className="mt-6 flex w-fit max-w-full items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground shadow-sm">
+              <span className="relative mt-1.5 flex size-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary" />
+              </span>
+              <p className="text-sm leading-6">
+                <span className="font-semibold">Open to remote roles</span>
+                <span className="text-muted-foreground">: leading or building SaaS apps with Next.js, FastAPI, and Node.js; AI agents with LangChain; Next.js web applications; and task-based Python scripts.</span>
+              </p>
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href="mailto:harshbansal472000@gmail.com"
+                className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                Get in touch
+              </a>
+              <a
+                href="#work"
+                className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                View work
+              </a>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                Resume
+              </a>
+            </div>
           </div>
+
+          <Image
+            src="/assets/image.png"
+            alt="Portrait of Harsh Bansal"
+            width={1198}
+            height={1378}
+            priority
+            className="mx-auto w-full max-w-[27rem] rounded-xl object-cover lg:ml-auto"
+          />
         </section>
 
         {/* About / highlights */}
