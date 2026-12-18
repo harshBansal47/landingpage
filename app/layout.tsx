@@ -18,9 +18,12 @@ const fontMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Harsh Bansal | Software Engineer",
+  metadataBase: process.env.NEXT_PUBLIC_SITE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
+    : undefined,
+  title: "Harsh Bansal – Full-Stack Engineer (Next.js, FastAPI, AI automation)",
   description:
-    "Harsh Bansal is a software engineer specializing in building scalable web applications and services. Passionate about technology and innovation, he continuously seeks to enhance his skills and contribute to impactful projects.",
+    "Full-stack engineer in India building SaaS products, APIs and AI workflows with Next.js, FastAPI and PostgreSQL. Open to remote roles and select projects.",
 };
 
 export default function RootLayout({

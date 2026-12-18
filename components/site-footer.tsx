@@ -20,9 +20,14 @@ export async function SiteFooter() {
             Next.js · Python · FastAPI
           </p>
         </div>
-        <div className="flex flex-col justify-between gap-2 pt-5 text-sm text-muted-foreground sm:flex-row">
+        <div className="flex flex-col justify-between gap-4 pt-5 text-sm text-muted-foreground sm:flex-row sm:items-center">
           <p>© {year} Harsh Bansal. All rights reserved.</p>
-          <p className="font-mono text-xs">Built with Next.js &amp; Tailwind CSS</p>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-4">
+            <a href="https://github.com/harshBansal47" target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
+            <a href="https://linkedin.com/in/hrs473" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
+            <a href="/harsh-bansal-resume.pdf" download className="hover:text-foreground">Résumé PDF</a>
+            <a href="#top" className="hover:text-foreground">Back to top</a>
+          </nav>
         </div>
       </div>
     </footer>

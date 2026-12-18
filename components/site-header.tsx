@@ -1,9 +1,10 @@
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
   { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#about", label: "About" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
@@ -29,9 +30,23 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
+            <a
+              href="/harsh-bansal-resume.pdf"
+              download
+              className="rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            >
+              Download résumé
+            </a>
             <ThemeToggle />
           </nav>
-          <div className="sm:hidden">
+          <div className="flex items-center gap-2 sm:hidden">
+            <a
+              href="/harsh-bansal-resume.pdf"
+              download
+              className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-foreground"
+            >
+              Résumé
+            </a>
             <ThemeToggle />
           </div>
         </div>
@@ -39,9 +54,9 @@ export function SiteHeader() {
           aria-label="Mobile primary"
           className="-mx-6 border-t border-border sm:hidden"
         >
-          <ul className="flex items-center gap-5 overflow-x-auto px-6 py-3 text-sm text-muted-foreground">
+          <ul className="grid grid-cols-3 gap-x-4 gap-y-2 px-6 py-3 text-sm text-muted-foreground">
             {links.map((link) => (
-              <li key={link.href} className="shrink-0">
+                <li key={link.href}>
                 <a
                   href={link.href}
                   className="transition-colors hover:text-foreground"

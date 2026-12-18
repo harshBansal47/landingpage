@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -11,63 +12,18 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Resume | Harsh Bansal",
+  title: "Harsh Bansal – Full-Stack Engineer (Next.js, FastAPI, AI automation)",
   description:
-    "Resume of Harsh Bansal, software engineer focused on backend systems, APIs, and full-stack applications.",
+    "Full-stack engineer in India building SaaS products, APIs and AI workflows with Next.js, FastAPI and PostgreSQL. Open to remote roles and select projects.",
 };
 
 const skills = [
-  { area: "Languages", items: "Python, JavaScript, TypeScript, SQL" },
-  {
-    area: "Backend",
-    items: "FastAPI, Flask, Node.js, AsyncIO, REST APIs, GraphQL, WebSockets, Celery",
-  },
-  {
-    area: "Frontend",
-    items: "React.js, Next.js, TypeScript, TanStack Query, Tailwind CSS, HTML, CSS",
-  },
-  { area: "Databases", items: "MongoDB, PostgreSQL, MySQL, Redis" },
-  {
-    area: "AI & Automation",
-    items: "RAG, LLM APIs, LangChain, LlamaIndex, agents, n8n, Selenium, BeautifulSoup",
-  },
-  { area: "Cloud & DevOps", items: "AWS, Docker, NGINX, Vercel, Linux, CI/CD" },
-  { area: "APIs & Payments", items: "REST, GraphQL, WebSockets, Stripe, webhooks" },
-  {
-    area: "Tools",
-    items: "Git, GitHub Actions, Postman, AI coding tools",
-  },
-];
-
-const experience = [
-  {
-    role: "Full-Stack Engineer",
-    company: "NearBro.com · Remote",
-    dates: "Oct 2024 – Present",
-    details: [
-      "Working remotely at a consultancy firm as a Full-Stack Engineer.",
-    ],
-  },
-  {
-    role: "Software Development Engineer in Test (SDET)",
-    company: "Miisco LLP",
-    dates: "July 2023 – Sept 2024",
-    details: [
-      "Developed automated test suites for backend APIs and frontend components.",
-      "Integrated testing pipelines into CI/CD and collaborated with development teams to resolve bugs and regressions.",
-      "Improved test coverage and application reliability with reusable testing frameworks.",
-    ],
-  },
-  {
-    role: "Backend Development Intern",
-    company: "Cyborg Network Communication",
-    dates: "April 2022 – July 2022",
-    details: [
-      "Built and tested RESTful APIs using Node.js and JavaScript.",
-      "Created reusable utilities for database operations and API request handling.",
-      "Gained practical experience with backend architecture, relational databases, and SQL.",
-    ],
-  },
+  { area: "Languages", items: "Python, TypeScript, JavaScript, SQL" },
+  { area: "Frontend", items: "Next.js, React, Tailwind CSS, TanStack Query" },
+  { area: "Backend & APIs", items: "FastAPI, Flask, Node.js, REST, WebSockets, AsyncIO" },
+  { area: "Data", items: "PostgreSQL, MongoDB, MySQL, Redis" },
+  { area: "AI & automation", items: "LLM APIs, LangChain, LlamaIndex, RAG, n8n" },
+  { area: "Cloud, DevOps & testing", items: "Docker, NGINX, AWS, CI/CD, pytest, Playwright, Selenium, Postman" },
 ];
 
 const projects = [
@@ -83,7 +39,7 @@ const projects = [
   },
   {
     name: "eBay Auction Radar",
-    context: "Freelance project",
+    context: "Delivered client project",
     href: "https://ebay-frontend-five.vercel.app/",
     details: [
       "Built a real-time auction tracking system with continuous background synchronization and asynchronous alert workers.",
@@ -94,14 +50,14 @@ const projects = [
 
 const clientEngagements = [
   {
-    title: "HR SaaS quality engineering",
+    title: "HRLocker",
     detail:
-      "Remote QA automation and sanity testing for an Ireland-based HR platform; authored test cases, ran pipelines, and investigated and fixed bugs.",
+      "2023–2024 · Contract · Worked with a remote QA team to run sanity testing and automated validation for an HR SaaS platform, helping identify defects before release.",
   },
   {
-    title: "Algorithmic trading systems · Private firm, Mohali",
+    title: "Algorithmic trading software",
     detail:
-      "Developed Binance data-collection pipelines and systems for managing execution across multiple algorithmic trading strategies.",
+      "Contract · Built Binance market-data collection and strategy execution workflows, replacing repetitive manual data handling with automated pipelines.",
   },
   {
     title: "Telegram AI assistant",
@@ -109,9 +65,9 @@ const clientEngagements = [
       "Developed an agent-based chatbot with data analysis and background revalidation on the server.",
   },
   {
-    title: "SaaS marketplace & data aggregator",
+    title: "Everlight Radiology",
     detail:
-      "Worked with React, FastAPI, MongoDB, Redis, Docker, and NGINX on auction tracking, alert workflows, CSV pipelines, and Stripe subscriptions.",
+      "Contract · Contributed to quality engineering by validating radiology workflows and adding test coverage within a cross-functional team.",
   },
   {
     title: "Other client delivery",
@@ -138,7 +94,7 @@ export default function ResumePage() {
             Harsh Bansal
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">
-            Software Engineer · Backend &amp; Full-Stack Development
+            Full-Stack Engineer · SaaS, APIs &amp; AI Workflows
           </p>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             <a
@@ -156,6 +112,14 @@ export default function ResumePage() {
             >
               <BriefcaseBusiness className="size-4" aria-hidden="true" />
               linkedin.com/in/hrs473
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/harsh-bansal-resume.pdf"
+              download
+              className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Download résumé PDF
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <a
@@ -177,13 +141,7 @@ export default function ResumePage() {
             Summary
           </h2>
           <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">
-            Software engineer focused on building backend systems, APIs, and
-            full-stack applications. Experienced with Python, FastAPI,
-            asynchronous programming, React, and Next.js. Comfortable across
-            the development lifecycle, from database design and feature
-            development to deployment and production maintenance. Currently
-            building Durza Coupons &amp; Deals, an end-to-end e-commerce deals
-            and affiliate platform.
+            Full-stack engineer with a test-automation background, experienced across Next.js and TypeScript, Python and FastAPI, PostgreSQL and MongoDB, Docker, CI/CD, APIs and LLM-based workflows. Builds SaaS products end to end and prioritizes release confidence, reliability and fast feedback.
           </p>
         </section>
 

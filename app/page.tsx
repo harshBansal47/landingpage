@@ -8,33 +8,34 @@ import {
   Mail,
   MapPin,
 } from "lucide-react";
+import { AuctionRadarGallery } from "@/components/auction-radar-carousel";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 const skillGroups = [
   {
+    area: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL"],
+  },
+  {
     area: "Frontend",
-    items: "Next.js, React, TypeScript, Tailwind CSS",
+    items: ["Next.js", "React", "Tailwind CSS", "TanStack Query"],
   },
   {
-    area: "Backend",
-    items: "Python, FastAPI, Flask, Node.js, AsyncIO, Celery",
+    area: "Backend & APIs",
+    items: ["FastAPI", "Flask", "Node.js", "REST", "WebSockets", "AsyncIO"],
   },
   {
-    area: "Data & storage",
-    items: "PostgreSQL, MongoDB, MySQL, Redis, SQL, data pipelines",
+    area: "Data",
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "SQL"],
   },
   {
     area: "AI & automation",
-    items: "RAG, LangChain, LlamaIndex, LLM APIs, agents, n8n, Selenium, BeautifulSoup",
+    items: ["LLM APIs", "LangChain", "LlamaIndex", "RAG", "n8n"],
   },
   {
-    area: "Infrastructure",
-    items: "Docker, NGINX, AWS, Vercel, Linux, CI/CD",
-  },
-  {
-    area: "APIs & testing",
-    items: "REST, GraphQL, WebSockets, Stripe, webhooks, test automation",
+    area: "Cloud, DevOps & testing",
+    items: ["Docker", "NGINX", "AWS", "CI/CD", "pytest", "Playwright", "Selenium", "Postman"],
   },
 ];
 
@@ -43,20 +44,23 @@ const experience = [
     role: "Full-Stack Engineer",
     company: "NearBro.com · Remote",
     dates: "Oct 2024 – Present",
+    metric: "2+ years in the role",
     summary:
-      "Working remotely at a consultancy firm as a Full-Stack Engineer.",
+      "Owned database and server operations while delivering frontend and backend features and resolving production bugs across a remote consultancy team.",
   },
   {
     role: "Software Development Engineer in Test",
     company: "Miisco LLP",
     dates: "July 2023 – Sept 2024",
+    metric: "14 months of test ownership",
     summary:
-      "Developed API and frontend test suites, integrated testing into CI/CD, and worked with engineers to diagnose bugs and improve release reliability.",
+      "Built API and frontend test suites, integrated testing into CI/CD, and worked with engineers to diagnose bugs and improve release confidence.",
   },
   {
     role: "Backend Development Intern",
     company: "Cyborg Network Communication",
     dates: "April 2022 – July 2022",
+    metric: "3 months",
     summary:
       "Built and tested Node.js REST APIs and reusable utilities for database operations and request handling.",
   },
@@ -64,19 +68,25 @@ const experience = [
 
 const projects = [
   {
-    name: "Durza Deals Platform with Verified Community Ratings",
-    kind: "Independent product",
+    name: "Durza: deals platform with verified community ratings",
+    kind: "Independent product · In active development",
     href: "https://durza.in/",
     video: "/assets/durza-demo.mp4",
-    description:
-      "Building an affiliate deals platform for Indian shoppers with community ratings. Developed with Next.js, React, TypeScript, FastAPI, PostgreSQL, and Docker, with affiliate integrations, scheduled offer syncs, tracked links, automated Telegram posts, and SEO-focused pages.",
+    problem: "Indian shoppers need a reliable way to compare deals without trusting unverified recommendations.",
+    pipeline: "Affiliate integrations → Scheduled offer sync → PostgreSQL → Community ratings → SEO pages → Tracked links → Telegram posts",
+    outcome: "1 production deals platform",
+    hardProblem: "Building reliable scheduled synchronization and preserving source accuracy across changing affiliate feeds.",
+    stack: ["Next.js", "React", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
   },
   {
-    name: "eBay Auction Radar",
-    kind: "Client project",
+    name: "Auction Radar",
+    kind: "Delivered client project",
     href: "https://ebay-frontend-five.vercel.app/",
-    description:
-      "A real-time auction tracking app with background synchronization, alert workers, filtering, Stripe payments, and Docker deployment.",
+    problem: "Auction buyers lose time and availability because listings and prices are too slow to monitor manually.",
+    pipeline: "Listings source → Background sync → Filters and saved searches → Alert workers → Notifications → Stripe plans",
+    outcome: "1 real-time auction tracking SaaS",
+    hardProblem: "Coordinating frequent background synchronization, filtering, alerts, and subscription state without blocking user workflows.",
+    stack: ["React", "FastAPI", "MongoDB", "Redis", "Docker", "NGINX", "Stripe"],
   },
 ];
 
@@ -120,47 +130,52 @@ const auctionRadarScreenshots = [
 
 const clientWork = [
   {
-    title: "HR SaaS quality engineering",
+    title: "HRLocker",
+    period: "2023–2024 · Contract",
     description:
-      "Remote QA automation and sanity testing for an Ireland-based HR platform: wrote test cases, ran pipelines, and investigated and fixed bugs.",
+      "Worked with a remote QA team to run sanity testing and automated validation for an HR SaaS platform, helping identify defects before release.",
   },
   {
-    title: "Algorithmic trading systems · Private firm, Mohali",
+    title: "Everlight Radiology",
+    period: "Engagement period available on request · Contract",
     description:
-      "Developed Binance data-collection pipelines and systems for managing execution across multiple algorithmic trading strategies.",
+      "Contributed to quality engineering by validating radiology workflows and adding test coverage within a cross-functional delivery team.",
+  },
+  {
+    title: "Algorithmic trading software",
+    period: "Engagement period available on request · Contract",
+    description:
+      "Built Binance market-data collection and strategy execution workflows, replacing repetitive manual data handling with automated pipelines.",
   },
   {
     title: "Telegram AI assistant",
+    period: "Engagement period available on request · Contract",
     description:
-      "Developed an agent-based Telegram chatbot combining data analysis with background revalidation on the server.",
-  },
-  {
-    title: "SaaS marketplace & data aggregator",
-    description:
-      "Built services with React, FastAPI, MongoDB, Redis, Docker, and NGINX, including auction tracking, alert workflows, CSV pipelines, and Stripe subscriptions.",
+      "Built an agent-based Telegram chatbot that combined data analysis with server-side background revalidation and automated responses.",
   },
   {
     title: "Additional delivery work",
+    period: "Engagement period available on request · Contract",
     description:
-      "Set up server-side CI/CD pipelines, contributed QA for a radiology project, and developed matchmaking applications.",
+      "Set up server-side CI/CD pipelines and delivered matchmaking application workflows within a cross-functional team.",
   },
 ];
 
 const faqs = [
   {
-    question: "What kind of projects can you help with?",
+    question: "What roles are you looking for?",
     answer:
-      "Full-stack SaaS products, web applications, APIs, AI-enabled workflows, data pipelines, third-party integrations, and task-specific Python scripts.",
+      "Full-stack, backend, or software engineering roles in remote teams, especially those building SaaS products, APIs, AI-enabled workflows, or data-heavy applications.",
   },
   {
-    question: "Can you work with an existing codebase?",
+    question: "Can you join an existing engineering team?",
     answer:
-      "Yes. I can assess the current architecture, identify reliability or performance issues, and deliver improvements iteratively without requiring a rewrite.",
+      "Yes. I can learn the current architecture, identify reliability or performance issues, and contribute improvements iteratively without requiring a rewrite.",
   },
   {
-    question: "Can you take a product from idea to deployment?",
+    question: "What does your end-to-end ownership look like?",
     answer:
-      "Yes. I work across database design, API contracts, frontend implementation, integrations, deployment, and ongoing production support.",
+      "I can contribute across database design, API contracts, frontend implementation, integrations, deployment, testing, and ongoing production support.",
   },
   {
     question: "What technologies do you work with?",
@@ -168,159 +183,102 @@ const faqs = [
       "My core stack includes Next.js, React, TypeScript, Python, FastAPI, PostgreSQL, MongoDB, Redis, Docker, and AWS. I also build with LLM APIs, LangChain, and related AI tooling.",
   },
   {
+    question: "What timezone do you work in and how much overlap can you offer?",
+    answer: "I am based in India, working in IST (UTC+5:30). My exact overlap is agreed per role or project, with core collaboration typically scheduled around team availability.",
+  },
+  {
+    question: "How do you work with clients?",
+    answer: "I prefer discovery first, then a scoped milestone plan, regular progress updates, handover documentation, and a clear support or maintenance arrangement.",
+  },
+  {
+    question: "Do you do QA and test automation?",
+    answer: "Yes. My SDET background includes API and frontend test suites with pytest, Playwright, Selenium and Postman, plus CI/CD pipeline integration.",
+  },
+  {
+    question: "Are you looking for full-time roles, contracts, or both?",
+    answer: "I am open to full-time remote engineering roles and well-scoped contract engagements.",
+  },
+  {
     question: "Where are you available to work?",
-    answer: "I am based in India and available for remote work.",
+    answer: "I am based in India and available for full-time remote roles, with flexible collaboration across international time zones.",
   },
 ];
 
 export default function Home() {
   return (
     <div id="top" className="flex min-h-screen flex-col">
+      <a
+        href="#main-content"
+        className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus:translate-y-0"
+      >
+        Skip to main content
+      </a>
       <SiteHeader />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Hero */}
-        <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 py-12 sm:gap-12 sm:py-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:py-24">
-          <div>
-            <p className="font-mono text-sm text-primary">
-              Harsh Bansal · Full-Stack Software Engineer
-            </p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-              Full-stack products, built for production.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
-              From SaaS architecture and resilient APIs to polished Next.js interfaces, I take products from idea to production and help existing systems improve without an unnecessary rewrite.
-            </p>
-
-            <div className="mt-6 flex w-fit max-w-full items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground">
-              <span className="relative mt-1.5 flex size-2 shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-primary" />
-              </span>
-              <p className="text-sm leading-6">
-                <span className="font-semibold">Open to remote roles</span>
-                <span className="text-muted-foreground"> · SaaS · AI agents · web apps · Python automation</span>
+        <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] lg:gap-16">
+            <div>
+              <p className="font-mono text-sm text-primary">
+                Harsh Bansal · Full-Stack Engineer
               </p>
-            </div>
+              <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
+                I build and ship SaaS products, APIs and AI workflows, end to end.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">
+                Full-stack engineer with Next.js, FastAPI and PostgreSQL and a QA-automation background. I build Durza, an affiliate deals platform for Indian shoppers, and have delivered a real-time auction-tracking SaaS. I also manage full-stack software delivery for NearBro.
+              </p>
 
-            <div className="mt-10 flex flex-wrap gap-3">
-              <a
-                href="mailto:harshbansal472000@gmail.com"
-                className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                Get in touch
-              </a>
-              <a
-                href="#work"
-                className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                View work
-              </a>
-              <Link
-                href="/resume"
-                className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                Online resume
-              </Link>
-            </div>
-          </div>
-
-          <Image
-            src="/assets/image.png"
-            alt="Portrait of Harsh Bansal"
-            width={1198}
-            height={1378}
-            priority
-            className="mx-auto w-full max-w-[27rem] rounded-xl object-cover lg:ml-auto"
-          />
-        </section>
-
-        {/* About / highlights */}
-        <section id="about" className="scroll-mt-28 border-t border-border bg-muted/40">
-          <div className="mx-auto max-w-6xl px-6 py-20">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              About me
-            </h2>
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
-              I&rsquo;m a full-stack software engineer who builds dependable web products, robust backend systems, and practical AI integrations from architecture through production.
-            </p>
-
-            <details className="group mt-8 max-w-4xl border-y border-border">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-                <span>Work summary</span>
-                <ChevronDown
-                  className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <div className="border-t border-border pb-7 pt-6">
-                <p className="max-w-3xl leading-7 text-muted-foreground">
-                  I work independently across the full product lifecycle: shaping architecture and data models, building APIs and interfaces, integrating external services, and deploying and maintaining production systems. I also take over existing codebases, improve reliability and performance, and ship changes without requiring a full rewrite.
+              <div className="mt-6 flex w-fit max-w-full items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 text-card-foreground">
+                <span className="relative mt-1.5 flex size-2 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-50 motion-reduce:animate-none" />
+                  <span className="relative inline-flex size-2 rounded-full bg-primary" />
+                </span>
+                <p className="text-sm leading-6">
+                  <span className="font-semibold">Open to remote roles</span>
+                  <span className="text-muted-foreground"> · India · IST (UTC+5:30) · Notice period on request</span>
                 </p>
-
-                <div className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
-                  <article>
-                    <h3 className="font-semibold">Full-stack products</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      SaaS and web platforms with Next.js, React, FastAPI, and Flask, including authentication, multi-tenant data, Stripe billing, and dashboards.
-                    </p>
-                  </article>
-                  <article>
-                    <h3 className="font-semibold">Backend &amp; reliability</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      Async APIs, WebSockets, background workers, data pipelines, and third-party integrations built with retries, scheduled syncs, and production maintenance in mind.
-                    </p>
-                  </article>
-                  <article>
-                    <h3 className="font-semibold">AI &amp; automation</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      RAG pipelines, autonomous agents, document parsing, structured data extraction, and automated workflows using LangChain, LlamaIndex, and LLM APIs.
-                    </p>
-                  </article>
-                  <article>
-                    <h3 className="font-semibold">Technical SEO &amp; maintenance</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      Next.js metadata, sitemaps, structured data, caching, indexing fixes, codebase takeovers, and iterative performance improvements.
-                    </p>
-                  </article>
-                </div>
-
-                <div className="mt-8 border-t border-border pt-6">
-                  <h3 className="font-semibold">Work to date</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    My work spans product engineering, QA automation, AI assistants, market-data systems, server deployments, and client applications. Private client examples are summarized below without disclosing client names.
-                  </p>
-                </div>
               </div>
-            </details>
+
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a
+                  href="/harsh-bansal-resume.pdf"
+                  download
+                  className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  Download résumé
+                </a>
+                <a
+                  href="#work"
+                  className="rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  View projects
+                </a>
+              </div>
+            </div>
+
+            <div className="mx-auto w-full max-w-sm lg:max-w-none">
+              <Image
+                src="/assets/image.png"
+                alt="Portrait of Harsh Bansal"
+                width={1198}
+                height={1378}
+                priority
+                sizes="(max-width: 1023px) 100vw, 38vw"
+                className="aspect-[6/7] w-full rounded-2xl border border-border object-cover shadow-lg"
+              />
+            </div>
           </div>
         </section>
 
-        {/* Skills */}
-        <section id="skills" className="scroll-mt-28 border-t border-border">
-          <div className="mx-auto max-w-6xl px-6 py-20">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Skills &amp; tools
-            </h2>
-            <dl className="mt-8 grid gap-x-12 sm:grid-cols-2">
-              {skillGroups.map((group) => (
-                <div key={group.area} className="border-t border-border py-5">
-                  <dt className="font-medium">{group.area}</dt>
-                  <dd className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {group.items}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
 
         {/* Work */}
-        <section id="work" className="scroll-mt-28 mx-auto max-w-6xl px-6 py-20">
+        <section id="work" className="scroll-mt-28 mx-auto flex max-w-6xl flex-col px-6 py-20">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Experience &amp; selected work
           </h2>
-          <div className="mt-8 divide-y divide-border border-y border-border">
+          <div id="experience" className="mt-14 scroll-mt-28 divide-y divide-border border-y border-border">
             {experience.map((job) => (
               <article
                 key={job.role}
@@ -333,7 +291,14 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="sm:w-2/3">
-                  <p className="text-sm text-primary">{job.dates}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm text-primary">{job.dates}</p>
+                    {"metric" in job ? (
+                      <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
+                        {job.metric}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {job.summary}
                   </p>
@@ -342,18 +307,32 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="mt-14">
+          <div className="mt-8">
             <h3 className="text-xl font-semibold">Selected projects</h3>
-            <div className="mt-5 grid gap-x-12 sm:grid-cols-2">
+            <div className="mt-5 divide-y divide-border border-y border-border">
               {projects.map((project) => (
                 <article
                   key={project.name}
-                  className="border-t border-border py-5"
+                  className="py-5"
                 >
                   <p className="text-xs font-medium uppercase text-primary">
                     {project.kind}
                   </p>
-                  <h4 className="mt-2 font-semibold">{project.name}</h4>
+                  <h4 className="mt-2 text-lg font-semibold">{project.name}</h4>
+                  {project.problem && (
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <p className="text-xs font-medium uppercase text-primary">Problem</p>
+                        <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.problem}</p>
+                      </div>
+                      {"outcome" in project ? (
+                        <div>
+                          <p className="text-xs font-medium uppercase text-primary">Outcome</p>
+                          <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.outcome}</p>
+                        </div>
+                      ) : null}
+                    </div>
+                  )}
                   {project.video && (
                     <video
                       controls
@@ -366,9 +345,25 @@ export default function Home() {
                       Your browser does not support MP4 video.
                     </video>
                   )}
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {project.description}
-                  </p>
+                  {project.pipeline && (
+                    <div className="mt-5">
+                      <p className="text-xs font-medium uppercase text-primary">How it works</p>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.pipeline}</p>
+                    </div>
+                  )}
+                  {project.hardProblem && (
+                    <div className="mt-4">
+                      <p className="text-xs font-medium uppercase text-primary">Why it is challenging</p>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.hardProblem}</p>
+                    </div>
+                  )}
+                  {project.stack && (
+                    <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technology stack">
+                      {project.stack.map((item) => (
+                        <li key={item} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">{item}</li>
+                      ))}
+                    </ul>
+                  )}
                   <a
                     href={project.href}
                     target="_blank"
@@ -382,37 +377,16 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-12">
-              <h4 className="font-semibold">Auction Radar screenshots</h4>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {auctionRadarScreenshots.map((screenshot) => (
-                  <figure key={screenshot.src}>
-                    <a
-                      href={screenshot.src}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open full-size screenshot: ${screenshot.caption}`}
-                      className="block overflow-hidden rounded-lg border border-border bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                    >
-                      <Image
-                        src={screenshot.src}
-                        alt={screenshot.alt}
-                        width={screenshot.width}
-                        height={screenshot.height}
-                        sizes="(min-width: 640px) 50vw, 100vw"
-                        className="aspect-video h-full w-full object-cover object-top"
-                      />
-                    </a>
-                    <figcaption className="mt-2 text-sm text-muted-foreground">
-                      {screenshot.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
+              <h4 className="text-lg font-semibold">Auction Radar showcase</h4>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                Explore the product journey from discovery and saved searches to tracked auctions, search configuration, and plans.
+              </p>
+              <AuctionRadarGallery screenshots={auctionRadarScreenshots} />
             </div>
           </div>
 
-          <div className="mt-12">
-            <h3 className="text-xl font-semibold">Private client work</h3>
+          <div className="order-3 mt-12">
+            <h3 className="text-xl font-semibold">Selected client experience</h3>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
               A selection of remote engagements, described without client names.
             </p>
@@ -420,6 +394,9 @@ export default function Home() {
               {clientWork.map((item) => (
                 <article key={item.title} className="border-t border-border py-5">
                   <h4 className="font-medium">{item.title}</h4>
+                  {"period" in item ? (
+                    <p className="mt-1 text-xs text-primary">{item.period}</p>
+                  ) : null}
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
                     {item.description}
                   </p>
@@ -429,8 +406,55 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Skills */}
+        <section id="skills" className="scroll-mt-28 border-t border-border">
+          <div className="mx-auto max-w-6xl px-6 py-20">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Skills &amp; tools</h2>
+            <dl className="mt-8 grid gap-x-12 sm:grid-cols-2">
+              {skillGroups.map((group) => (
+                <div key={group.area} className="border-t border-border py-5">
+                  <dt className="font-medium">{group.area}</dt>
+                  <dd className="mt-3 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span key={item} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">{item}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* About / highlights */}
+        <section id="about" className="scroll-mt-28 border-t border-border bg-muted/40">
+          <div className="mx-auto max-w-6xl px-6 py-20">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">About me</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
+              I’m Harsh, a full-stack engineer based in India and working remotely. I started in backend and test automation, building Node.js APIs and owning API and UI test suites in CI at Miisco, which is why I care about reliability, release confidence and fast feedback. Since then I’ve moved across the stack: Next.js and TypeScript on the front end, FastAPI and PostgreSQL behind it, Docker for deployment, and LLM-based workflows where they earn their place. Today I deliver full-stack software for NearBro and build Durza independently.
+            </p>
+            <div className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+              <article>
+                <h3 className="font-semibold">Full-stack products</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Build SaaS workflows and dashboards with Next.js, React, FastAPI and PostgreSQL.</p>
+              </article>
+              <article>
+                <h3 className="font-semibold">Backend &amp; reliability</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Design APIs, background workers and integrations with deployment and failure handling in mind.</p>
+              </article>
+              <article>
+                <h3 className="font-semibold">AI &amp; automation</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Use RAG, LLM APIs and agents for document analysis and practical workflow automation.</p>
+              </article>
+              <article>
+                <h3 className="font-semibold">Technical SEO &amp; maintenance</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">Improve indexing, metadata and performance across Next.js products and existing codebases.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         {/* Education */}
-        <section className="border-t border-border bg-muted/40">
+        <section className="border-t border-border">
           <div className="mx-auto max-w-6xl px-6 py-16">
             <h2 className="text-2xl font-semibold tracking-tight">Education</h2>
             <div className="mt-6 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -449,18 +473,18 @@ export default function Home() {
         <section id="contact" className="scroll-mt-28 border-t border-border bg-muted/40">
           <div className="mx-auto max-w-6xl px-6 py-20">
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Have a project in mind?
+              Hiring, or have something to build?
             </h2>
             <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-              Looking to build a full-stack SaaS product, a platform for your users, or a task-specific script? Get in touch and tell me what you&rsquo;re working on.
+              Email me about the role or project, your stack, expected timeline and location. Include as much context as you can; I typically reply within 2–3 business days.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="mailto:harshbansal472000@gmail.com"
+                href="mailto:harshbansal472000@gmail.com?subject=Full-stack%20role%20or%20project%20from%20your%20portfolio"
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Mail className="size-4" aria-hidden="true" />
-                Email me
+                Discuss a role
               </a>
               <a
                 href="https://github.com/harshBansal47"
@@ -481,6 +505,13 @@ export default function Home() {
                 <BriefcaseBusiness className="size-4" aria-hidden="true" />
                 LinkedIn
                 <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              </a>
+              <a
+                href="/harsh-bansal-resume.pdf"
+                download
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                Download résumé PDF
               </a>
               <Link
                 href="/resume"
@@ -521,6 +552,24 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
+                },
+              })),
+            }),
+          }}
+        />
       </main>
 
       <SiteFooter />
