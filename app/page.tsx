@@ -217,7 +217,7 @@ export default function Home() {
 
       <main id="main-content" className="flex-1">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:py-24">
+        <section className="mx-auto max-w-6xl px-6 pt-16 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.72fr)] lg:gap-16">
             <div>
               <p className="font-mono text-sm text-primary">
@@ -272,9 +272,24 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="mx-auto max-w-6xl px-6" aria-hidden="true">
+          <svg
+            viewBox="0 0 1200 48"
+            preserveAspectRatio="none"
+            className="h-8 w-full text-border sm:h-10"
+          >
+            <path
+              d="M0 24 C180 24 180 8 360 8 S540 40 720 40 900 16 1200 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <circle cx="720" cy="40" r="3" fill="var(--primary)" />
+          </svg>
+        </div>
 
         {/* Work */}
-        <section id="work" className="scroll-mt-28 mx-auto flex max-w-6xl flex-col px-6 py-20">
+        <section id="work" className="scroll-mt-28 mx-auto flex max-w-6xl flex-col px-6 pt-10 pb-20 sm:pt-12">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Experience &amp; selected work
           </h2>
