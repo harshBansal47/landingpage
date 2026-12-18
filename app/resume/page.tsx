@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { sitePath } from "@/lib/site-path";
 
 export const metadata: Metadata = {
   title: "Harsh Bansal – Full-Stack Engineer (Next.js, FastAPI, AI automation)",
@@ -44,6 +45,35 @@ const projects = [
     details: [
       "Built a real-time auction tracking system with continuous background synchronization and asynchronous alert workers.",
       "Implemented services for frequent polling, filtering, and notifications; integrated Stripe and deployed with Docker.",
+    ],
+  },
+];
+
+const experience = [
+  {
+    role: "Full-Stack Engineer",
+    company: "NearBro.com · Remote",
+    dates: "Oct 2024 – Present",
+    details: [
+      "Manage database and server operations while delivering frontend and backend features.",
+      "Resolve production bugs and support reliable application maintenance across a remote consultancy team.",
+    ],
+  },
+  {
+    role: "Software Development Engineer in Test",
+    company: "Miisco LLP",
+    dates: "Jul 2023 – Sep 2024",
+    details: [
+      "Built API and frontend test suites and integrated reusable testing into CI/CD.",
+      "Triaged defects with developers and improved release reliability and regression feedback.",
+    ],
+  },
+  {
+    role: "Backend Development Intern",
+    company: "Cyborg Network Communication",
+    dates: "Apr 2022 – Jul 2022",
+    details: [
+      "Built and tested Node.js REST APIs and reusable database and request-handling utilities.",
     ],
   },
 ];
@@ -115,7 +145,7 @@ export default function ResumePage() {
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <a
-              href="/harsh-bansal-resume.pdf"
+              href={sitePath("/harsh-bansal-resume.pdf")}
               download
               className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
             >

@@ -1,5 +1,7 @@
 import PDFDocument from "pdfkit";
 
+export const dynamic = "force-static";
+
 export async function GET() {
   const doc = new PDFDocument({ size: "A4", margin: 48, info: { Title: "Harsh Bansal Resume", Author: "Harsh Bansal" } });
   const chunks: Buffer[] = [];

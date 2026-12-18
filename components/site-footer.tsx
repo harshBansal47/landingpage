@@ -1,9 +1,6 @@
-// `cacheComponents` is enabled in next.config.ts, so reading the current time
-// has to be cached (or moved to the client). The year is computed once and
-// cached rather than on every request.
-export async function SiteFooter() {
-  "use cache";
+import { sitePath } from "@/lib/site-path";
 
+export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
@@ -25,7 +22,7 @@ export async function SiteFooter() {
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-4">
             <a href="https://github.com/harshBansal47" target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
             <a href="https://linkedin.com/in/hrs473" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
-            <a href="/harsh-bansal-resume.pdf" download className="hover:text-foreground">Résumé PDF</a>
+            <a href={sitePath("/harsh-bansal-resume.pdf")} download className="hover:text-foreground">Résumé PDF</a>
             <a href="#top" className="hover:text-foreground">Back to top</a>
           </nav>
         </div>

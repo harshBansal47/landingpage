@@ -9,6 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { AuctionRadarGallery } from "@/components/auction-radar-carousel";
+import { sitePath } from "@/lib/site-path";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -71,7 +72,7 @@ const projects = [
     name: "Durza: deals platform with verified community ratings",
     kind: "Independent product · In active development",
     href: "https://durza.in/",
-    video: "/assets/durza-demo.mp4",
+    video: sitePath("/assets/durza-demo.mp4"),
     problem: "Indian shoppers need a reliable way to compare deals without trusting unverified recommendations.",
     pipeline: "Affiliate integrations → Scheduled offer sync → PostgreSQL → Community ratings → SEO pages → Tracked links → Telegram posts",
     outcome: "1 production deals platform",
@@ -92,35 +93,35 @@ const projects = [
 
 const auctionRadarScreenshots = [
   {
-    src: "/assets/auctionradar/screencapture-localhost-5173-2026-01-29-05_39_22.png",
+    src: sitePath("/assets/auctionradar/screencapture-localhost-5173-2026-01-29-05_39_22.png"),
     alt: "Auction Radar product landing page and feature overview",
     caption: "Product overview",
     width: 1300,
     height: 4722,
   },
   {
-    src: "/assets/auctionradar/image%20(1).png",
+    src: sitePath("/assets/auctionradar/image%20(1).png"),
     alt: "Auction Radar saved searches and listings dashboard",
     caption: "Saved searches dashboard",
     width: 2984,
     height: 1318,
   },
   {
-    src: "/assets/auctionradar/Screenshot%20from%202026-01-29%2005-24-07.png",
+    src: sitePath("/assets/auctionradar/Screenshot%20from%202026-01-29%2005-24-07.png"),
     alt: "Auction Radar search groups and tracked listings",
     caption: "Tracked listings",
     width: 1036,
     height: 512,
   },
   {
-    src: "/assets/auctionradar/Screenshot%20from%202026-01-29%2005-24-19.png",
+    src: sitePath("/assets/auctionradar/Screenshot%20from%202026-01-29%2005-24-19.png"),
     alt: "Auction Radar create search form with price and listing filters",
     caption: "Search setup and filters",
     width: 978,
     height: 598,
   },
   {
-    src: "/assets/auctionradar/pricing.png",
+    src: sitePath("/assets/auctionradar/pricing.png"),
     alt: "Auction Radar pricing plans and feature comparison",
     caption: "Pricing and plans",
     width: 1300,
@@ -243,7 +244,7 @@ export default function Home() {
 
               <div className="mt-10 flex flex-wrap gap-3">
                 <a
-                  href="/harsh-bansal-resume.pdf"
+                  href={sitePath("/harsh-bansal-resume.pdf")}
                   download
                   className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -260,7 +261,7 @@ export default function Home() {
 
             <div className="mx-auto w-full max-w-sm lg:max-w-none">
               <Image
-                src="/assets/image.png"
+                src={sitePath("/assets/image.png")}
                 alt="Portrait of Harsh Bansal"
                 width={1198}
                 height={1378}
@@ -522,7 +523,7 @@ export default function Home() {
                 <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
               </a>
               <a
-                href="/harsh-bansal-resume.pdf"
+                href={sitePath("/harsh-bansal-resume.pdf")}
                 download
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
