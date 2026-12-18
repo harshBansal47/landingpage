@@ -22,7 +22,7 @@ export function SiteFooter() {
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-4">
             <a href="https://github.com/harshBansal47" target="_blank" rel="noreferrer" className="hover:text-foreground">GitHub</a>
             <a href="https://linkedin.com/in/hrs473" target="_blank" rel="noreferrer" className="hover:text-foreground">LinkedIn</a>
-            <a href={sitePath("/harsh-bansal-resume.pdf")} download className="hover:text-foreground">Résumé PDF</a>
+            <a href={sitePath("/harsh_resume.pdf")} download className="hover:text-foreground">Résumé PDF</a>
             <a href="#top" className="hover:text-foreground">Back to top</a>
           </nav>
         </div>

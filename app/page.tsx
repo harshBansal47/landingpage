@@ -244,7 +244,7 @@ export default function Home() {
 
               <div className="mt-10 flex flex-wrap gap-3">
                 <a
-                  href={sitePath("/harsh-bansal-resume.pdf")}
+                  href={sitePath("/harsh_resume.pdf")}
                   download
                   className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -523,7 +523,7 @@ export default function Home() {
                 <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
               </a>
               <a
-                href={sitePath("/harsh-bansal-resume.pdf")}
+                href={sitePath("/harsh_resume.pdf")}
                 download
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium text-card-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >

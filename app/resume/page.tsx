@@ -145,7 +145,7 @@ export default function ResumePage() {
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <a
-              href={sitePath("/harsh-bansal-resume.pdf")}
+              href={sitePath("/harsh_resume.pdf")}
               download
               className="inline-flex items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
             >

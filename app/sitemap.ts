@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/harsh-bansal-resume.pdf`,
+      url: `${baseUrl}/harsh_resume.pdf`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
